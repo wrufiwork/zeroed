@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "./**/*.ts",
+    "../e2e-online/**/*.ts",
+    "../playwright.config.ts",
+    "../playwright.online.config.ts"
+  ],
+  "exclude": []
+}

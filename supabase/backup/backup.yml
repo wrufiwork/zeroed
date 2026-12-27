@@ -1,0 +1,54 @@
+# zeroed database backup. Lives in a PRIVATE GitHub repository as
+# .github/workflows/backup.yml. Twice a week (and on demand from the Actions
+# tab) it saves the whole database: the structure, the data, and the roles.
+# Each backup is kept for 90 days as a downloadable file on the run's page.
+# The two runs a week also count as activity, so the free Supabase project is
+# never paused for being idle.
+#
+# Needs one repository secret, added by the owner (never in this file):
+#   SUPABASE_DB_URL  the "Session pooler" connection string from
+#                    Supabase > Connect, with the database password filled in.
+#
+# To restore: create a project, then run roles.sql, schema.sql and data.sql
+# in that order with psql (see the Supabase "Backups and restore" guide).
+name: Database backup
+
+on:
+  schedule:
+    - cron: '0 2 * * 1,4'   # Monday and Thursday, 02:00 UTC (07:00 in Pakistan)
+  workflow_dispatch: {}
+  push:                     # and once whenever this file changes, as a check
+    paths: ['.github/workflows/backup.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Dump roles, structure and data
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_DB_URL}" ]; then echo "Add the SUPABASE_DB_URL secret first"; exit 1; fi
+          mkdir -p backup
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/roles.sql --role-only
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/schema.sql
+          supabase db dump --db-url "$SUPABASE_DB_URL" -f backup/data.sql --use-copy --data-only
+          ls -la backup
+          # A backup with no data is a failed backup.
+          test -s backup/schema.sql && test -s backup/data.sql
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zeroed-backup-${{ github.run_number }}
+          path: backup/
+          retention-days: 90
+          if-no-files-found: error

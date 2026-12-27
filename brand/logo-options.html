@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zeroed logo options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0B0B0F;
+    --paper: #F5F4EF;
+    --cobalt: #2B4BFF;
+    --red: #FF3B2F;
+    --muted: #6B6B73;
+    --line: #DDDBD3;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--paper); color: var(--ink); font-family: "Inter Tight", system-ui, sans-serif; padding: 48px 16px 80px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 40px; font-weight: 800; letter-spacing: -0.03em; }
+  .lede { color: var(--muted); font-weight: 500; margin: 8px 0 40px; font-size: 17px; }
+  .option { border-top: 2px solid var(--ink); padding: 28px 0 44px; }
+  .head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .tag { font-weight: 800; font-size: 14px; background: var(--ink); color: var(--paper); padding: 4px 10px; border-radius: 999px; }
+  h2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; }
+  .idea { color: var(--muted); font-weight: 500; margin: 6px 0 22px; max-width: 680px; line-height: 1.45; }
+  .row { display: grid; grid-template-columns: 1.6fr 1.6fr 1fr; gap: 14px; }
+  .tile { border-radius: 20px; min-height: 190px; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 24px; }
+  .light { background: #fff; border: 1px solid var(--line); }
+  .dark { background: var(--ink); }
+  .accent { background: var(--cobalt); }
+  .word { font-weight: 800; font-size: 54px; letter-spacing: -0.045em; line-height: 1; }
+  .light .word { color: var(--ink); }
+  .dark .word, .accent .word { color: var(--paper); }
+  .lockup svg { width: 64px; height: 64px; flex: none; }
+  .icons { display: flex; align-items: flex-end; gap: 14px; }
+  .app { border-radius: 22%; display: grid; place-items: center; }
+  .app svg { width: 70%; height: 70%; }
+  .sizes { margin-top: 14px; display: flex; align-items: center; gap: 18px; color: var(--muted); font-size: 13px; font-weight: 500; flex-wrap: wrap; }
+  .sizes span { display: inline-flex; align-items: center; gap: 8px; }
+  .alt { margin-top: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .alt .tile { min-height: 120px; flex: 1 1 260px; }
+  .alt .word { font-size: 38px; }
+  .alt .lockup svg { width: 44px; height: 44px; }
+  .note { font-size: 13px; color: var(--muted); font-weight: 500; margin-top: 40px; line-height: 1.5; }
+  @media (max-width: 760px) {
+    .row { grid-template-columns: 1fr; }
+    .word { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>zeroed: logo options</h1>
+  <p class="lede">Three directions. Bold, minimal, clean. Near-black and off-white with one electric cobalt accent (hot red shown as the alternate).</p>
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <!-- A: two halves closing into a zero -->
+      <symbol id="a" viewBox="0 0 100 100">
+        <path d="M47 20 A30 30 0 0 0 47 80" fill="none" stroke="var(--c1)" stroke-width="15"/>
+        <path d="M53 20 A30 30 0 0 1 53 80" fill="none" stroke="var(--c2)" stroke-width="15"/>
+      </symbol>
+      <!-- B: a zero holding an equals sign -->
+      <symbol id="b" viewBox="0 0 100 100">
+        <rect x="25" y="12" width="50" height="76" rx="25" fill="none" stroke="var(--c1)" stroke-width="13"/>
+        <rect x="39" y="38" width="22" height="8" rx="4" fill="var(--c2)"/>
+        <rect x="39" y="54" width="22" height="8" rx="4" fill="var(--c2)"/>
+      </symbol>
+      <!-- C: a level, the dot dead centre in the ring -->
+      <symbol id="c" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="31" fill="none" stroke="var(--c1)" stroke-width="14"/>
+        <circle cx="50" cy="50" r="9" fill="var(--c2)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Option A -->
+  <section class="option">
+    <div class="head"><span class="tag">A</span><h2>Two halves</h2></div>
+    <p class="idea">Two people, two halves of a bold zero, closing into one. Settled. The split is there, but it reads as a single zero from across the room.</p>
+    <div class="row">
+      <div class="tile light lockup" style="--c1:var(--ink);--c2:var(--cobalt)"><svg><use href="#a"/></svg><span class="word">zeroed</span></div>
+      <div class="tile dark lockup" style="--c1:var(--paper);--c2:var(--cobalt)"><svg><use href="#a"/></svg><span class="word">zeroed</span></div>
+      <div class="tile light icons">
+        <div class="app" style="width:96px;height:96px;background:var(--ink);--c1:var(--paper);--c2:var(--cobalt)"><svg><use href="#a"/></svg></div>
+        <div class="app" style="width:56px;height:56px;background:var(--cobalt);--c1:var(--paper);--c2:var(--ink)"><svg><use href="#a"/></svg></div>
+        <div class="app" style="width:32px;height:32px;background:var(--ink);--c1:var(--paper);--c2:var(--cobalt)"><svg><use href="#a"/></svg></div>
+      </div>
+    </div>
+    <div class="alt">
+      <div class="tile light lockup" style="--c1:var(--ink);--c2:var(--red)"><svg><use href="#a"/></svg><span class="word">zeroed</span></div>
+      <div class="tile accent lockup" style="--c1:var(--paper);--c2:var(--ink)"><svg><use href="#a"/></svg><span class="word">zeroed</span></div>
+    </div>
+  </section>
+
+  <!-- Option B -->
+  <section class="option">
+    <div class="head"><span class="tag">B</span><h2>Zero equals</h2></div>
+    <p class="idea">A tall zero with an equals sign inside: everyone is even. The most literal of the three, so it explains the app on its own as an icon.</p>
+    <div class="row">
+      <div class="tile light lockup" style="--c1:var(--ink);--c2:var(--cobalt)"><svg><use href="#b"/></svg><span class="word">zeroed</span></div>
+      <div class="tile dark lockup" style="--c1:var(--paper);--c2:var(--cobalt)"><svg><use href="#b"/></svg><span class="word">zeroed</span></div>
+      <div class="tile light icons">
+        <div class="app" style="width:96px;height:96px;background:var(--ink);--c1:var(--paper);--c2:var(--cobalt)"><svg><use href="#b"/></svg></div>
+        <div class="app" style="width:56px;height:56px;background:var(--cobalt);--c1:var(--paper);--c2:var(--ink)"><svg><use href="#b"/></svg></div>
+        <div class="app" style="width:32px;height:32px;background:var(--ink);--c1:var(--paper);--c2:var(--cobalt)"><svg><use href="#b"/></svg></div>
+      </div>
+    </div>
+    <div class="alt">
+      <div class="tile light lockup" style="--c1:var(--ink);--c2:var(--red)"><svg><use href="#b"/></svg><span class="word">zeroed</span></div>
+      <div class="tile accent lockup" style="--c1:var(--paper);--c2:var(--ink)"><svg><use href="#b"/></svg><span class="word">zeroed</span></div>
+    </div>
+  </section>
+
+  <!-- Option C -->
+  <section class="option">
+    <div class="head"><span class="tag">C</span><h2>The level</h2></div>
+    <p class="idea">A heavy ring with one dot dead centre, like the bubble in a spirit level: perfectly balanced. The quietest and most minimal of the three.</p>
+    <div class="row">
+      <div class="tile light lockup" style="--c1:var(--ink);--c2:var(--cobalt)"><svg><use href="#c"/></svg><span class="word">zeroed</span></div>
+      <div class="tile dark lockup" style="--c1:var(--paper);--c2:var(--cobalt)"><svg><use href="#c"/></svg><span class="word">zeroed</span></div>
+      <div class="tile light icons">
+        <div class="app" style="width:96px;height:96px;background:var(--ink);--c1:var(--paper);--c2:var(--cobalt)"><svg><use href="#c"/></svg></div>
+        <div class="app" style="width:56px;height:56px;background:var(--cobalt);--c1:var(--paper);--c2:var(--ink)"><svg><use href="#c"/></svg></div>
+        <div class="app" style="width:32px;height:32px;background:var(--ink);--c1:var(--paper);--c2:var(--cobalt)"><svg><use href="#c"/></svg></div>
+      </div>
+    </div>
+    <div class="alt">
+      <div class="tile light lockup" style="--c1:var(--ink);--c2:var(--red)"><svg><use href="#c"/></svg><span class="word">zeroed</span></div>
+      <div class="tile accent lockup" style="--c1:var(--paper);--c2:var(--ink)"><svg><use href="#c"/></svg><span class="word">zeroed</span></div>
+    </div>
+  </section>
+
+  <p class="note">Wordmark set in Inter Tight ExtraBold (open font, SIL OFL) for the preview. The chosen one gets drawn as final vector paths with tuned spacing. App icons shown at 96, 56 and 32 px.</p>
+</div>
+</body>
+</html>
